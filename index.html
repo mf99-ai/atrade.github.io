@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ahmed Trading Co. — Spices & Prayer Rugs</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold:    #C9913A;
+      --gold-lt: #E8B96A;
+      --rust:    #8B3A2A;
+      --green:   #2D5016;
+      --cream:   #FAF6EF;
+      --dark:    #1A120B;
+      --text:    #2E1F0F;
+      --muted:   #7A6652;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 5vw;
+      background: rgba(250,246,239,0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(201,145,58,0.2);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem; font-weight: 700;
+      color: var(--gold); letter-spacing: 0.02em;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none; font-size: 0.85rem;
+      color: var(--muted); font-weight: 500; letter-spacing: 0.04em;
+      text-transform: uppercase; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid; grid-template-columns: 1fr 1fr;
+      padding-top: 80px;
+      position: relative; overflow: hidden;
+    }
+    .hero-left {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 6rem 4rem 6rem 8vw;
+      position: relative; z-index: 2;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: rgba(201,145,58,0.12); border: 1px solid rgba(201,145,58,0.35);
+      color: var(--gold); font-size: 0.75rem; font-weight: 500;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 0.4rem 1rem; border-radius: 100px;
+      width: fit-content; margin-bottom: 1.8rem;
+      animation: fadeUp 0.8s ease both;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 5vw, 4.8rem);
+      font-weight: 900; line-height: 1.05;
+      color: var(--dark); margin-bottom: 1.5rem;
+      animation: fadeUp 0.8s 0.1s ease both;
+    }
+    .hero-title span { color: var(--gold); }
+    .hero-sub {
+      font-size: 1.05rem; line-height: 1.7;
+      color: var(--muted); max-width: 420px;
+      animation: fadeUp 0.8s 0.2s ease both;
+    }
+    .hero-cta {
+      display: flex; gap: 1rem; margin-top: 2.5rem; flex-wrap: wrap;
+      animation: fadeUp 0.8s 0.3s ease both;
+    }
+    .btn-primary {
+      background: var(--gold); color: #fff;
+      padding: 0.85rem 2rem; border-radius: 6px;
+      font-size: 0.9rem; font-weight: 500;
+      text-decoration: none; letter-spacing: 0.02em;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-primary:hover { background: #b07d2c; transform: translateY(-2px); }
+    .btn-outline {
+      border: 1.5px solid var(--gold); color: var(--gold);
+      padding: 0.85rem 2rem; border-radius: 6px;
+      font-size: 0.9rem; font-weight: 500;
+      text-decoration: none; letter-spacing: 0.02em;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-outline:hover { background: rgba(201,145,58,0.1); transform: translateY(-2px); }
+
+    .hero-right {
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+      background: linear-gradient(135deg, var(--dark) 0%, #2a1a0e 100%);
+      animation: fadeIn 1s 0.1s ease both;
+    }
+    .hero-pattern {
+      position: absolute; inset: 0;
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(201,145,58,0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(139,58,42,0.2) 0%, transparent 50%);
+    }
+    .hero-grid {
+      position: relative; z-index: 2;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem;
+      padding: 3rem;
+    }
+    .product-card-hero {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(201,145,58,0.25);
+      border-radius: 12px; padding: 2rem 1.5rem;
+      text-align: center; backdrop-filter: blur(4px);
+      transition: transform 0.25s, background 0.25s;
+    }
+    .product-card-hero:hover { transform: translateY(-4px); background: rgba(201,145,58,0.12); }
+    .product-card-hero .icon { font-size: 2.8rem; margin-bottom: 0.8rem; display: block; }
+    .product-card-hero h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem; color: var(--gold-lt);
+      margin-bottom: 0.4rem;
+    }
+    .product-card-hero p { font-size: 0.78rem; color: rgba(255,255,255,0.5); line-height: 1.5; }
+
+    .hero-divider {
+      position: absolute; left: 50%; top: 80px; bottom: 0; width: 1px;
+      background: linear-gradient(to bottom, transparent, rgba(201,145,58,0.3) 30%, rgba(201,145,58,0.3) 70%, transparent);
+      z-index: 1;
+    }
+
+    /* ── PRODUCTS ── */
+    #products {
+      padding: 7rem 8vw;
+      background: #fff;
+    }
+    .section-label {
+      font-size: 0.75rem; font-weight: 500; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--gold);
+      margin-bottom: 0.6rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 700; color: var(--dark);
+      margin-bottom: 1rem;
+    }
+    .section-sub { color: var(--muted); max-width: 500px; line-height: 1.7; margin-bottom: 3.5rem; }
+
+    .products-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+    .product-card {
+      border: 1px solid #ede8e0; border-radius: 14px;
+      overflow: hidden; transition: box-shadow 0.25s, transform 0.25s;
+      background: var(--cream);
+    }
+    .product-card:hover { box-shadow: 0 12px 40px rgba(201,145,58,0.15); transform: translateY(-4px); }
+    .product-card-top {
+      height: 160px; display: flex; align-items: center; justify-content: center;
+      font-size: 4rem; position: relative; overflow: hidden;
+    }
+    .product-card-top.spice  { background: linear-gradient(135deg, #FFF3E0, #FFE0B2); }
+    .product-card-top.rug    { background: linear-gradient(135deg, #E8EAF6, #C5CAE9); }
+    .product-card-body { padding: 1.4rem 1.6rem; }
+    .product-card-body h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem; font-weight: 700; margin-bottom: 0.5rem;
+    }
+    .product-card-body p { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+    .product-tag {
+      display: inline-block; margin-top: 1rem;
+      font-size: 0.72rem; font-weight: 500; letter-spacing: 0.06em;
+      text-transform: uppercase; padding: 0.3rem 0.75rem;
+      border-radius: 100px; background: rgba(201,145,58,0.12);
+      color: var(--gold);
+    }
+
+    /* ── ABOUT / TEAM ── */
+    #about {
+      padding: 7rem 8vw;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem;
+      align-items: center;
+      background: var(--cream);
+    }
+    .about-visual {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+    }
+    .stat-box {
+      background: #fff; border-radius: 14px;
+      padding: 2rem 1.5rem; border: 1px solid #ede8e0;
+      transition: transform 0.2s;
+    }
+    .stat-box:hover { transform: translateY(-4px); }
+    .stat-box.accent { background: var(--gold); border-color: var(--gold); }
+    .stat-box .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem; font-weight: 900; color: var(--gold);
+      line-height: 1; margin-bottom: 0.4rem;
+    }
+    .stat-box.accent .stat-num { color: #fff; }
+    .stat-box .stat-label { font-size: 0.82rem; color: var(--muted); font-weight: 400; }
+    .stat-box.accent .stat-label { color: rgba(255,255,255,0.8); }
+
+    .team-cards { display: flex; gap: 1rem; margin-top: 2.5rem; flex-wrap: wrap; }
+    .team-card {
+      display: flex; align-items: center; gap: 1rem;
+      background: #fff; border: 1px solid #ede8e0;
+      border-radius: 12px; padding: 1rem 1.4rem;
+      flex: 1; min-width: 180px;
+    }
+    .team-avatar {
+      width: 48px; height: 48px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; font-weight: 700;
+      font-family: 'Playfair Display', serif;
+      flex-shrink: 0;
+    }
+    .team-avatar.fa { background: rgba(201,145,58,0.15); color: var(--gold); }
+    .team-avatar.ja { background: rgba(45,80,22,0.15); color: var(--green); }
+    .team-info h4 { font-size: 0.95rem; font-weight: 500; color: var(--dark); }
+    .team-info span { font-size: 0.78rem; color: var(--muted); }
+
+    /* ── CONTACT ── */
+    #contact {
+      padding: 7rem 8vw;
+      background: var(--dark);
+      position: relative; overflow: hidden;
+    }
+    #contact::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(circle at 70% 50%, rgba(201,145,58,0.12) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .contact-inner {
+      position: relative; z-index: 2;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start;
+    }
+    .contact-left .section-title { color: #fff; }
+    .contact-left .section-sub { color: rgba(255,255,255,0.5); }
+    .contact-item {
+      display: flex; align-items: flex-start; gap: 1rem;
+      margin-bottom: 1.8rem;
+    }
+    .contact-icon {
+      width: 44px; height: 44px; border-radius: 10px;
+      background: rgba(201,145,58,0.15); border: 1px solid rgba(201,145,58,0.3);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; flex-shrink: 0;
+    }
+    .contact-item h4 { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.25rem; }
+    .contact-item p { font-size: 0.92rem; color: rgba(255,255,255,0.7); }
+    .contact-item a { color: rgba(255,255,255,0.7); text-decoration: none; transition: color 0.2s; }
+    .contact-item a:hover { color: var(--gold-lt); }
+
+    .contact-form-box {
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px; padding: 2.5rem;
+    }
+    .contact-form-box h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem; color: #fff; margin-bottom: 1.5rem;
+    }
+    .form-group { margin-bottom: 1.2rem; }
+    .form-group label { display: block; font-size: 0.78rem; color: rgba(255,255,255,0.5); margin-bottom: 0.45rem; letter-spacing: 0.04em; }
+    .form-group input, .form-group textarea {
+      width: 100%; background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12); border-radius: 8px;
+      padding: 0.8rem 1rem; color: #fff; font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem; outline: none; transition: border-color 0.2s;
+      resize: vertical;
+    }
+    .form-group input::placeholder, .form-group textarea::placeholder { color: rgba(255,255,255,0.3); }
+    .form-group input:focus, .form-group textarea:focus { border-color: var(--gold); }
+    .form-submit {
+      width: 100%; padding: 0.9rem; background: var(--gold);
+      border: none; border-radius: 8px; color: #fff;
+      font-family: 'DM Sans', sans-serif; font-size: 0.95rem;
+      font-weight: 500; cursor: pointer; transition: background 0.2s;
+    }
+    .form-submit:hover { background: #b07d2c; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #0f0a05;
+      padding: 2rem 8vw;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+      border-top: 1px solid rgba(201,145,58,0.15);
+    }
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem; color: var(--gold);
+    }
+    footer p { font-size: 0.8rem; color: rgba(255,255,255,0.3); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; } to { opacity: 1; }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-right { min-height: 420px; }
+      .hero-divider { display: none; }
+      .hero-left { padding: 5rem 5vw 3rem; }
+      #about { grid-template-columns: 1fr; gap: 3rem; }
+      .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+      nav .nav-links { display: none; }
+    }
+    @media (max-width: 600px) {
+      .hero-grid { grid-template-columns: 1fr 1fr; gap: 0.8rem; padding: 2rem 1.5rem; }
+      .about-visual { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">Ahmed Trading Co.</div>
+    <ul class="nav-links">
+      <li><a href="#products">Products</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-badge">✦ Established Traders</div>
+      <h1 class="hero-title">Premium<br>Spices &<br><span>Prayer Rugs</span></h1>
+      <p class="hero-sub">We source and supply the finest quality spices and authentic prayer rugs — bringing tradition, quality, and trust to every transaction.</p>
+      <div class="hero-cta">
+        <a href="#products" class="btn-primary">View Our Products</a>
+        <a href="#contact" class="btn-outline">Get In Touch</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-pattern"></div>
+      <div class="hero-grid">
+        <div class="product-card-hero">
+          <span class="icon">🌶️</span>
+          <h3>Red Chilli</h3>
+          <p>Whole & ground varieties</p>
+        </div>
+        <div class="product-card-hero">
+          <span class="icon">🟡</span>
+          <h3>Turmeric</h3>
+          <p>Pure & aromatic</p>
+        </div>
+        <div class="product-card-hero">
+          <span class="icon">🕌</span>
+          <h3>Prayer Rugs</h3>
+          <p>Traditional designs</p>
+        </div>
+        <div class="product-card-hero">
+          <span class="icon">🌿</span>
+          <h3>Mixed Spices</h3>
+          <p>Blends & whole spices</p>
+        </div>
+      </div>
+    </div>
+    <div class="hero-divider"></div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section id="products">
+    <p class="section-label">What We Offer</p>
+    <h2 class="section-title">Our Products</h2>
+    <p class="section-sub">Every product is carefully sourced for quality and authenticity. We deal in bulk and retail quantities.</p>
+    <div class="products-grid">
+
+      <div class="product-card">
+        <div class="product-card-top spice">🌶️</div>
+        <div class="product-card-body">
+          <h3>Red Chilli</h3>
+          <p>Available whole, crushed, or finely ground. Sourced for consistent heat and rich colour.</p>
+          <span class="product-tag">Spices</span>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-card-top spice">🟡</div>
+        <div class="product-card-body">
+          <h3>Turmeric</h3>
+          <p>High-curcumin content turmeric in powder form. Fresh, vibrant, and pure.</p>
+          <span class="product-tag">Spices</span>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-card-top spice">🟤</div>
+        <div class="product-card-body">
+          <h3>Cumin &amp; Coriander</h3>
+          <p>Whole seeds and ground varieties. Essential spices for authentic cooking.</p>
+          <span class="product-tag">Spices</span>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-card-top spice">🌿</div>
+        <div class="product-card-body">
+          <h3>Spice Blends</h3>
+          <p>Carefully mixed blends including garam masala, biryani masala, and more.</p>
+          <span class="product-tag">Spices</span>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-card-top rug">🕌</div>
+        <div class="product-card-body">
+          <h3>Classic Prayer Rugs</h3>
+          <p>Traditional woven prayer rugs with geometric and mosque motifs. Soft, durable, and beautiful.</p>
+          <span class="product-tag">Prayer Rugs</span>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-card-top rug">✨</div>
+        <div class="product-card-body">
+          <h3>Premium Prayer Rugs</h3>
+          <p>Velvet and embroidered rugs with fine detailing. Perfect for gifting or personal use.</p>
+          <span class="product-tag">Prayer Rugs</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-visual">
+      <div class="stat-box">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Quality Guaranteed</div>
+      </div>
+      <div class="stat-box accent">
+        <div class="stat-num">2</div>
+        <div class="stat-label">Dedicated Partners</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">2</div>
+        <div class="stat-label">Product Categories</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">∞</div>
+        <div class="stat-label">Customer Trust</div>
+      </div>
+    </div>
+
+    <div class="about-content">
+      <p class="section-label">Who We Are</p>
+      <h2 class="section-title">About Us</h2>
+      <p style="color: var(--muted); line-height: 1.8; margin-bottom: 1rem;">
+        Ahmed Trading Co. is a family-run trading business specialising in premium-quality spices and authentic prayer rugs. We are committed to delivering products that meet the highest standards of quality and authenticity.
+      </p>
+      <p style="color: var(--muted); line-height: 1.8;">
+        Whether you are a retailer, a mosque, or an individual buyer, we are here to serve you with honesty, fair pricing, and reliable supply.
+      </p>
+      <div class="team-cards">
+        <div class="team-card">
+          <div class="team-avatar fa">FA</div>
+          <div class="team-info">
+            <h4>Faysl Ahmed</h4>
+            <span>Co-Founder & Partner</span>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar ja">JA</div>
+          <div class="team-info">
+            <h4>Jaynal Ahmed</h4>
+            <span>Co-Founder & Partner</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-inner">
+      <div class="contact-left">
+        <p class="section-label">Reach Out</p>
+        <h2 class="section-title">Contact Us</h2>
+        <p class="section-sub">Interested in our products or have a bulk order enquiry? We'd love to hear from you.</p>
+
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <h4>Phone</h4>
+            <p><a href="tel:+1234567890">+358 XX XXX XXXX</a></p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">✉️</div>
+          <div>
+            <h4>Email</h4>
+            <p><a href="mailto:info@ahmedtrading.com">info@ahmedtrading.com</a></p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <h4>Location</h4>
+            <p>Tampere, Finland</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form-box">
+        <h3>Send us a message</h3>
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" placeholder="e.g. Ali Hassan" />
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="you@example.com" />
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea rows="4" placeholder="Tell us what you need..."></textarea>
+        </div>
+        <button class="form-submit">Send Message</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">Ahmed Trading Co.</div>
+    <p>© 2025 Ahmed Trading Co. · Faysl Ahmed & Jaynal Ahmed</p>
+    <p>Tampere, Finland</p>
+  </footer>
+
+</body>
+</html>
